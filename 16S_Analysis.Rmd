@@ -1,0 +1,145 @@
+---
+title: "Untitled"
+author: "Seidu.Adams"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+
+
+```{r}
+library(phyloseq)
+
+files <- list.files(
+  "F:/16S_Combined",
+  pattern = "\\.RData$",
+  full.names = TRUE
+)
+
+ps_list <- lapply(files, function(f){
+
+  e <- new.env()
+
+  load(f, envir = e)
+
+  obj_name <- ls(e)[1]
+
+  e[[obj_name]]
+})
+
+# Verify all are phyloseq objects
+sapply(ps_list, class)
+
+
+
+all_samples <- unlist(
+  lapply(ps_list, sample_names)
+)
+
+sum(duplicated(all_samples))
+
+
+for(i in seq_along(ps_list)){
+
+  study_name <- tools::file_path_sans_ext(
+    basename(files[i])
+  )
+
+  sample_names(ps_list[[i]]) <-
+    paste0(study_name, "_",
+           sample_names(ps_list[[i]]))
+}
+
+lapply(ps_list, function(x) {
+  list(
+    nsamples = nsamples(x),
+    ntaxa = ntaxa(x),
+    tax_ranks = if (!is.null(tax_table(x)))
+      colnames(tax_table(x))
+  )
+})
+```
+
+
+```{r}
+ps_list
+ps1 <- ps_list[[1]]
+ps1@phy_tree<- NULL
+ps1_no_tree <- phyloseq(otu_table(ps1), tax_table(ps1), sample_data(ps1))
+ps1_no_tree
+
+ps2 <- ps_list[[2]]
+ps2@phy_tree<- NULL
+ps2_no_tree <- phyloseq(otu_table(ps2), tax_table(ps2), sample_data(ps2))
+ps2_no_tree
+
+ps3 <- ps_list[[3]]
+ps3@phy_tree<- NULL
+ps3_no_tree <- phyloseq(otu_table(ps3), tax_table(ps3), sample_data(ps3))
+ps3_no_tree
+
+ps4 <- ps_list[[4]]
+ps4@phy_tree<- NULL
+ps4_no_tree <- phyloseq(otu_table(ps4), tax_table(ps4), sample_data(ps4))
+ps4_no_tree
+
+ps5 <- ps_list[[5]]
+ps5@phy_tree<- NULL
+ps5_no_tree <- phyloseq(otu_table(ps5), tax_table(ps5), sample_data(ps5))
+ps5_no_tree
+
+
+ps6 <- ps_list[[6]]
+ps6@phy_tree<- NULL
+ps6_no_tree <- phyloseq(otu_table(ps6), tax_table(ps6), sample_data(ps6))
+ps6_no_tree
+
+
+ps7 <- ps_list[[7]]
+ps7@phy_tree<- NULL
+ps7_no_tree <- phyloseq(otu_table(ps7), tax_table(ps7), sample_data(ps7))
+ps7_no_tree
+
+ps8 <- ps_list[[8]]
+ps8@phy_tree<- NULL
+ps8_no_tree <- phyloseq(otu_table(ps8), tax_table(ps8), sample_data(ps8))
+ps8_no_tree
+
+ps9 <- ps_list[[9]]
+ps9@phy_tree<- NULL
+ps9_no_tree <- phyloseq(otu_table(ps9), tax_table(ps9), sample_data(ps9))
+ps9_no_tree
+
+ps10 <- ps_list[[10]]
+ps10@phy_tree<- NULL
+ps10_no_tree <- phyloseq(otu_table(ps10), tax_table(ps10), sample_data(ps10))
+ps10_no_tree
+
+
+ps11 <- ps_list[[11]]
+ps11@phy_tree<- NULL
+ps11_no_tree <- phyloseq(otu_table(ps11), tax_table(ps11), sample_data(ps11))
+ps11_no_tree
+
+
+ps12 <- ps_list[[12]]
+ps12@phy_tree<- NULL
+ps12_no_tree <- phyloseq(otu_table(ps12), tax_table(ps12), sample_data(ps12))
+ps12_no_tree
+
+
+ps13 <- ps_list[[13]]
+ps13@phy_tree<- NULL
+ps13_no_tree <- phyloseq(otu_table(ps13), tax_table(ps13), sample_data(ps13))
+ps13_no_tree
+
+
+#Merging all phyloseq objects
+merged_ps_16s <- merge_phyloseq(ps1_no_tree, ps2_no_tree, ps3_no_tree, ps4_no_tree, ps5_no_tree, ps6_no_tree, ps7_no_tree, ps8_no_tree, ps9_no_tree, ps10_no_tree, ps11_no_tree, ps12_no_tree, ps13_no_tree)
+merged_ps_16s
+View(tax_table(merged_ps))
+
+save(merged_ps_16s, file = "merged_ps_16s.RData")
+
+```
+
